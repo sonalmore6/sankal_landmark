@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sankalp Landmark — Landmarks in the Making, Nashik</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Manrope:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1a1310;
+    --ivory:#ffffff;
+    --green-deep:#d1470f;
+    --green-mid:#c8430f;
+    --brass:#ff7a3d;
+    --brass-light:#ffb88c;
+    --slate:#7a6f65;
+    --line: rgba(255,255,255,0.14);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--ivory);
+    color:var(--ink);
+    font-family:'Manrope',sans-serif;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{display:block;max-width:100%;}
+  a{color:inherit;text-decoration:none;}
+  .serif{font-family:'Fraunces',serif;}
+  .mono{font-family:'JetBrains Mono',monospace; letter-spacing:0.06em;}
+  .eyebrow{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--brass);
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .eyebrow::before{
+    content:'';
+    width:22px;height:1px;
+    background:var(--brass);
+    display:inline-block;
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; scroll-behavior:auto !important;}
+  }
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:fixed; top:0; left:0; width:100%; z-index:1000;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:26px 5%;
+    transition: all .45s cubic-bezier(.19,1,.22,1);
+  }
+  nav.scrolled{
+    padding:16px 5%;
+    background:rgba(26,19,16,0.86);
+    backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line);
+  }
+  .logo{
+    display:flex; align-items:center; gap:12px;
+    font-family:'Fraunces',serif;
+    font-size:21px; font-weight:500;
+    color:var(--ivory);
+    letter-spacing:0.01em;
+  }
+  .logo .mark{
+    width:34px;height:34px;
+    display:flex;align-items:center;justify-content:center;
+    border:1px solid var(--brass);
+    border-radius:2px;
+    color:var(--brass);
+    font-family:'JetBrains Mono',monospace;
+    font-size:14px;
+    transform:rotate(0deg);
+    transition:transform .6s ease;
+  }
+  .logo:hover .mark{transform:rotate(90deg);}
+  .logo span.sub{
+    display:block; font-family:'JetBrains Mono',monospace;
+    font-size:9px; letter-spacing:0.22em; color:var(--brass);
+    text-transform:uppercase; margin-top:2px; font-weight:400;
+  }
+  .nav-links{display:flex; gap:38px; align-items:center;}
+  .nav-links a{
+    color:var(--ivory); font-size:13px; letter-spacing:0.03em;
+    position:relative; padding-bottom:4px; opacity:0.88;
+  }
+  .nav-links a::after{
+    content:''; position:absolute; bottom:0; left:0; width:0; height:1px;
+    background:var(--brass); transition:width .35s ease;
+  }
+  .nav-links a:hover::after{width:100%;}
+  .nav-cta{
+    border:1px solid var(--brass); color:var(--brass) !important;
+    padding:10px 22px; border-radius:2px; font-size:12px !important;
+    letter-spacing:0.08em; text-transform:uppercase;
+    transition: all .3s ease;
+  }
+  .nav-cta:hover{background:var(--brass); color:var(--ink) !important;}
+  .nav-cta::after{display:none;}
+  .burger{display:none; color:var(--ivory); font-size:22px; cursor:pointer; background:none; border:none;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative; height:100vh; min-height:640px;
+    display:flex; align-items:flex-end;
+    overflow:hidden;
+    background:var(--ink);
+  }
+  .hero-img{
+    position:absolute; inset:-8% 0 0 0; height:118%; width:100%;
+    background-image:url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=2000&q=80');
+    background-size:cover; background-position:center;
+    will-change:transform;
+  }
+  .hero-scrim{
+    position:absolute; inset:0;
+    background:linear-gradient(180deg, rgba(26,19,16,0.55) 0%, rgba(26,19,16,0.35) 40%, rgba(26,19,16,0.92) 100%);
+  }
+  .skyline{
+    position:absolute; left:0; right:0; bottom:0; width:100%;
+    height:clamp(50px, 8vw, 100px); will-change:transform;
+    opacity:0.32; z-index:1; pointer-events:none;
+  }
+  .hero-content{
+    position:relative; z-index:4; width:100%;
+    padding:0 5% 90px;
+    color:var(--ivory);
+  }
+  .hero-content .eyebrow{color:var(--brass-light); margin-bottom:22px;}
+  .hero-title{
+    font-family:'Fraunces',serif; font-weight:400;
+    font-size:clamp(42px, 7vw, 96px);
+    line-height:1.02; max-width:920px;
+    letter-spacing:-0.01em;
+  }
+  .hero-title em{font-style:italic; font-weight:300; color:var(--brass-light);}
+  .hero-sub{
+    max-width:480px; margin-top:26px; font-size:16px; line-height:1.7;
+    color:rgba(246,243,234,0.78); font-weight:300;
+  }
+  .hero-actions{display:flex; gap:16px; margin-top:40px; flex-wrap:wrap;}
+  .btn{
+    padding:15px 30px; border-radius:2px; font-size:13px;
+    letter-spacing:0.06em; text-transform:uppercase; font-weight:500;
+    display:inline-flex; align-items:center; gap:10px;
+    transition:all .35s cubic-bezier(.19,1,.22,1); cursor:pointer; border:none;
+    position:relative; overflow:hidden;
+  }
+  .btn:active{transform:scale(.96);}
+  .btn span.arrow{display:inline-block; transition:transform .35s cubic-bezier(.19,1,.22,1);}
+  .btn:hover span.arrow{transform:translateX(5px);}
+  .btn-primary{background:var(--brass); color:var(--ink);}
+  .btn-primary:hover{background:var(--brass-light); transform:translateY(-3px); box-shadow:0 14px 30px -10px rgba(255,122,61,0.55);}
+  .btn-ghost{border:1px solid rgba(246,243,234,0.4); color:var(--ivory);}
+  .btn-ghost:hover{border-color:var(--ivory); background:rgba(246,243,234,0.08);}
+  .scroll-cue{
+    position:absolute; right:5%; bottom:44px; z-index:4;
+    display:flex; flex-direction:column; align-items:center; gap:10px;
+    color:rgba(246,243,234,0.7);
+  }
+  .scroll-cue .line{width:1px; height:52px; background:rgba(246,243,234,0.35); position:relative; overflow:hidden;}
+  .scroll-cue .line::after{
+    content:''; position:absolute; top:-100%; left:0; width:100%; height:100%;
+    background:var(--brass); animation:scrollLine 2.2s ease-in-out infinite;
+  }
+  @keyframes scrollLine{ 0%{top:-100%;} 60%{top:100%;} 100%{top:100%;} }
+
+  /* ---------- STAT TICKER ---------- */
+  .ticker-wrap{
+    background:var(--green-deep); color:var(--ivory);
+    padding:22px 0; overflow:hidden; white-space:nowrap;
+    border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+  }
+  .ticker{display:inline-flex; animation:tickerMove 32s linear infinite;}
+  .ticker span{
+    font-family:'JetBrains Mono',monospace; font-size:13px; letter-spacing:0.08em;
+    padding:0 40px; display:inline-flex; align-items:center; gap:14px; color:rgba(246,243,234,0.85);
+  }
+  .ticker span b{color:var(--brass-light); font-weight:500;}
+  .ticker span::after{content:'◆'; font-size:8px; color:var(--brass); margin-left:40px;}
+  @keyframes tickerMove{ from{transform:translateX(0);} to{transform:translateX(-50%);} }
+
+  /* ---------- IMAGE BANNER ---------- */
+  .banner{
+    position:relative; height:52vh; min-height:340px; overflow:hidden;
+  }
+  .banner img{
+    width:100%; height:130%; object-fit:cover; position:absolute; top:-15%; left:0;
+    will-change:transform;
+  }
+  .banner::after{
+    content:''; position:absolute; inset:0;
+    background:linear-gradient(90deg, rgba(26,19,16,0.75) 0%, rgba(26,19,16,0.15) 55%, rgba(193,68,12,0.35) 100%);
+  }
+  .banner-text{
+    position:absolute; left:5%; top:50%; transform:translateY(-50%); z-index:2;
+    color:#fff; max-width:520px;
+  }
+  .banner-text .eyebrow{color:var(--brass-light); margin-bottom:16px;}
+  .banner-text h2{
+    font-family:'Fraunces',serif; font-weight:400; font-size:clamp(26px,3.6vw,42px); line-height:1.15;
+  }
+
+  /* ---------- SECTION SHELL ---------- */
+  section{padding:120px 5%;}
+  .section-head{
+    display:flex; justify-content:space-between; align-items:flex-end;
+    gap:40px; margin-bottom:64px; flex-wrap:wrap;
+  }
+  .section-title{
+    font-family:'Fraunces',serif; font-weight:400;
+    font-size:clamp(30px, 4vw, 50px); line-height:1.08; max-width:640px; margin-top:14px;
+  }
+  .section-desc{max-width:340px; color:var(--slate); font-size:14.5px; line-height:1.75; font-weight:400;}
+  .reveal{opacity:0; transform:translateY(36px); transition:opacity .9s cubic-bezier(.19,1,.22,1), transform .9s cubic-bezier(.19,1,.22,1);}
+  .reveal.in{opacity:1; transform:translateY(0);}
+  .reveal.in:nth-child(1){transition-delay:0s;}
+  .reveal.in:nth-child(2){transition-delay:.08s;}
+  .reveal.in:nth-child(3){transition-delay:.16s;}
+  .reveal.in:nth-child(4){transition-delay:.24s;}
+  .reveal.in:nth-child(5){transition-delay:.32s;}
+  .reveal.in:nth-child(6){transition-delay:.4s;}
+
+  /* ---------- SCROLL PROGRESS ---------- */
+  .progress-bar{
+    position:fixed; top:0; left:0; height:3px; width:0%;
+    background:linear-gradient(90deg, var(--brass), var(--brass-light));
+    z-index:1100; transition:width .1s ease-out;
+  }
+
+  /* ---------- HERO ENTRANCE ---------- */
+  @keyframes fadeUp{
+    from{opacity:0; transform:translateY(28px);}
+    to{opacity:1; transform:translateY(0);}
+  }
+  .hero-content .eyebrow, .hero-title, .hero-sub, .hero-actions{
+    opacity:0; animation:fadeUp .9s cubic-bezier(.19,1,.22,1) forwards;
+  }
+  .hero-content .eyebrow{animation-delay:.15s;}
+  .hero-title{animation-delay:.3s;}
+  .hero-sub{animation-delay:.5s;}
+  .hero-actions{animation-delay:.68s;}
+
+  /* ---------- PROPERTIES ---------- */
+  .property-grid{
+    display:grid; grid-template-columns:repeat(3, 1fr); gap:28px;
+    perspective:1200px;
+  }
+  .property-card{
+    background:#fff; border:1px solid rgba(26,19,16,0.08); border-radius:3px; overflow:hidden;
+    transition:transform .5s cubic-bezier(.19,1,.22,1), box-shadow .5s ease;
+    transform-style:preserve-3d; will-change:transform;
+  }
+  .property-card:hover{box-shadow:0 30px 60px -20px rgba(26,19,16,0.25);}
+  .property-img{height:280px; overflow:hidden; position:relative;}
+  .property-img img{width:100%; height:100%; object-fit:cover; transition:transform .8s cubic-bezier(.19,1,.22,1);}
+  .property-card:hover .property-img img{transform:scale(1.09);}
+  .property-tag{
+    position:absolute; top:16px; left:16px; background:var(--ivory); color:var(--ink);
+    font-family:'JetBrains Mono',monospace; font-size:10.5px; letter-spacing:0.08em;
+    padding:6px 12px; border-radius:2px; text-transform:uppercase;
+  }
+  .property-body{padding:26px 24px 28px;}
+  .property-loc{
+    font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--slate);
+    letter-spacing:0.05em; text-transform:uppercase; margin-bottom:8px;
+  }
+  .property-name{font-family:'Fraunces',serif; font-size:23px; margin-bottom:14px;}
+  .property-specs{
+    display:flex; gap:16px; padding-top:16px; margin-top:6px;
+    border-top:1px solid rgba(26,19,16,0.08);
+    font-size:12.5px; color:var(--slate);
+  }
+  .property-specs b{color:var(--ink); font-weight:600;}
+  .property-price{
+    display:flex; justify-content:space-between; align-items:center; margin-top:18px;
+  }
+  .property-price .price{font-family:'JetBrains Mono',monospace; font-size:15px; color:var(--green-mid); font-weight:500;}
+  .property-price a{
+    width:38px; height:38px; border-radius:50%; border:1px solid var(--ink);
+    display:flex; align-items:center; justify-content:center; font-size:15px;
+    transition:all .35s cubic-bezier(.19,1,.22,1);
+  }
+  .property-price a:hover{background:var(--brass); border-color:var(--brass); color:#fff; transform:rotate(-45deg) scale(1.08);}
+
+  /* ---------- ABOUT / SIGNATURE ---------- */
+  .about{
+    background:var(--ink); color:var(--ivory);
+    display:grid; grid-template-columns:1fr 1fr; gap:0; align-items:stretch;
+    padding:0;
+  }
+  .about-media{position:relative; overflow:hidden; min-height:640px;}
+  .about-media img{
+    width:100%; height:100%; object-fit:cover; position:absolute; inset:0;
+    will-change:transform;
+  }
+  .about-text{padding:110px 7% 110px 8%;}
+  .about-text .eyebrow{margin-bottom:24px;}
+  .about-text h2{
+    font-family:'Fraunces',serif; font-weight:400; font-size:clamp(28px,3.4vw,44px);
+    line-height:1.15; margin-bottom:26px;
+  }
+  .about-text h2 em{color:var(--brass-light); font-style:italic; font-weight:300;}
+  .about-text p{color:rgba(246,243,234,0.72); font-size:15px; line-height:1.85; max-width:460px; font-weight:300;}
+  .about-figures{display:flex; gap:48px; margin-top:52px; flex-wrap:wrap;}
+  .figure b{
+    display:block; font-family:'Fraunces',serif; font-size:38px; color:var(--brass-light); font-weight:400;
+  }
+  .figure span{font-family:'JetBrains Mono',monospace; font-size:11px; color:rgba(246,243,234,0.55); letter-spacing:0.06em; text-transform:uppercase;}
+
+  /* ---------- WHY / AMENITIES ---------- */
+  .why{background:var(--ivory); position:relative; overflow:hidden;}
+  .why-watermark{
+    position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+    font-family:'Fraunces',serif; font-weight:600; font-size:clamp(90px, 16vw, 260px);
+    color:rgba(26,19,16,0.035); white-space:nowrap; letter-spacing:0.02em;
+    pointer-events:none; z-index:0; will-change:transform;
+  }
+  .why-grid{position:relative; z-index:1;}
+  .why-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:rgba(26,19,16,0.1); border:1px solid rgba(26,19,16,0.1);}
+  .why-item{background:var(--ivory); padding:44px 30px; transition:background .4s ease;}
+  .why-item:hover{background:#fff;}
+  .why-num{font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--brass); margin-bottom:26px; letter-spacing:0.08em;}
+  .why-item h3{font-family:'Fraunces',serif; font-size:21px; margin-bottom:12px; font-weight:500;}
+  .why-item p{font-size:13.5px; color:var(--slate); line-height:1.7;}
+
+  /* ---------- GALLERY ---------- */
+  .gallery{background:var(--ivory);}
+  .gallery-grid{
+    display:grid; grid-template-columns:repeat(4, 1fr); grid-auto-rows:180px; gap:14px;
+  }
+  .gallery-grid figure{overflow:hidden; border-radius:3px; position:relative; margin:0;}
+  .gallery-grid img{width:100%; height:100%; object-fit:cover; transition:transform .7s cubic-bezier(.19,1,.22,1);}
+  .gallery-grid figure:hover img{transform:scale(1.12);}
+  .g1{grid-column:span 2; grid-row:span 2;}
+  .g4{grid-column:span 2;}
+  .gallery-grid figcaption{
+    position:absolute; left:14px; bottom:14px; color:#fff;
+    font-family:'JetBrains Mono',monospace; font-size:10.5px; letter-spacing:0.06em;
+    text-transform:uppercase; opacity:0; transition:opacity .4s ease;
+    background:rgba(26,19,16,0.55); padding:6px 12px; border-radius:2px;
+  }
+  .gallery-grid figure:hover figcaption{opacity:1;}
+
+  /* ---------- TESTIMONIAL ---------- */
+  .testimonial{
+    background:var(--green-deep); color:var(--ivory);
+    text-align:center; padding:130px 5%;
+    position:relative;
+  }
+  .quote-mark{font-family:'Fraunces',serif; font-size:100px; color:var(--brass); opacity:0.5; line-height:1;}
+  .testimonial blockquote{
+    font-family:'Fraunces',serif; font-weight:300; font-style:italic;
+    font-size:clamp(22px,3vw,36px); max-width:820px; margin:10px auto 30px; line-height:1.45;
+  }
+  .testimonial cite{
+    font-family:'JetBrains Mono',monospace; font-style:normal; font-size:12px;
+    letter-spacing:0.08em; color:var(--brass-light); text-transform:uppercase;
+  }
+  .testimonial-avatar{
+    width:64px; height:64px; border-radius:50%; object-fit:cover;
+    margin:0 auto 22px; border:2px solid var(--brass); display:block;
+  }
+
+  /* ---------- CONTACT / CTA ---------- */
+  .contact{
+    background:var(--ink); color:var(--ivory);
+    display:grid; grid-template-columns:1.1fr 0.9fr; gap:60px;
+  }
+  .contact-left .eyebrow{margin-bottom:24px;}
+  .contact-left h2{font-family:'Fraunces',serif; font-weight:400; font-size:clamp(30px,4vw,54px); line-height:1.1; margin-bottom:24px; max-width:520px;}
+  .contact-left p{color:rgba(246,243,234,0.7); max-width:420px; line-height:1.8; font-size:15px; font-weight:300; margin-bottom:34px;}
+  .contact-info{display:flex; flex-direction:column; gap:18px; margin-top:20px;}
+  .contact-info div{display:flex; gap:14px; font-size:14px; color:rgba(246,243,234,0.85);}
+  .contact-info b{color:var(--brass-light); font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:0.06em; text-transform:uppercase; min-width:90px;}
+  form{display:flex; flex-direction:column; gap:18px;}
+  .form-row{display:flex; gap:16px;}
+  input, select, textarea{
+    background:transparent; border:none; border-bottom:1px solid rgba(246,243,234,0.28);
+    color:var(--ivory); padding:14px 2px; font-family:'Manrope',sans-serif; font-size:14px;
+    width:100%; outline:none; transition:border-color .3s ease;
+  }
+  input::placeholder, textarea::placeholder{color:rgba(246,243,234,0.4);}
+  input:focus, select:focus, textarea:focus{border-color:var(--brass);}
+  select{color:rgba(246,243,234,0.7);}
+  select option{color:#000;}
+  textarea{resize:none; height:80px;}
+  form .btn-primary{margin-top:10px; align-self:flex-start;}
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    background:var(--ink); color:rgba(246,243,234,0.55);
+    padding:50px 5% 30px; border-top:1px solid var(--line);
+    display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:20px;
+  }
+  footer .logo{font-size:17px;}
+  .footer-links{display:flex; gap:28px; font-size:12.5px;}
+  .footer-links a:hover{color:var(--brass-light);}
+  .footer-copy{font-family:'JetBrains Mono',monospace; font-size:11px;}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:980px){
+    .property-grid{grid-template-columns:repeat(2,1fr);}
+    .about, .contact{grid-template-columns:1fr;}
+    .about-media{min-height:380px;}
+    .about-text{padding:70px 7%;}
+    .why-grid{grid-template-columns:repeat(2,1fr);}
+    .gallery-grid{grid-template-columns:repeat(2,1fr); grid-auto-rows:160px;}
+    .g1{grid-column:span 2; grid-row:span 1;}
+  }
+  @media (max-width:700px){
+    .nav-links{
+      position:fixed; top:0; right:0; height:100vh; width:78%;
+      background:var(--ink); flex-direction:column; justify-content:center;
+      align-items:flex-start; padding:0 40px; gap:28px;
+      transform:translateX(100%); transition:transform .5s cubic-bezier(.19,1,.22,1);
+    }
+    .nav-links.open{transform:translateX(0);}
+    .burger{display:block;}
+    section{padding:80px 6%;}
+    .property-grid{grid-template-columns:1fr;}
+    .why-grid{grid-template-columns:1fr;}
+    .gallery-grid{grid-template-columns:1fr 1fr;}
+    .form-row{flex-direction:column;}
+    footer{flex-direction:column; text-align:center;}
+    .hero-actions{width:100%;}
+    .btn{flex:1; justify-content:center;}
+  }
+</style>
+</head>
+<body>
+<div class="progress-bar" id="progressBar"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#top" class="logo">
+    <span class="mark">SL</span>
+    <span>Sankalp Landmark<span class="sub">Nashik · Est. 2011</span></span>
+  </a>
+  <div class="nav-links" id="navLinks">
+    <a href="#properties">Properties</a>
+    <a href="#about">Philosophy</a>
+    <a href="#why">Why Us</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#contact" class="nav-cta">Enquire</a>
+  </div>
+  <button class="burger" id="burger">☰</button>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="top">
+  <div class="hero-img" id="heroImg"></div>
+  <div class="hero-scrim"></div>
+  <svg class="skyline" id="skyline" viewBox="0 0 1600 220" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0,220 L0,150 L60,150 L60,110 L120,110 L120,150 L180,150 L180,80 L200,80 L200,60 L220,60 L220,150 L300,150 L300,120 L360,120 L360,150 L420,150 L420,40 L440,40 L440,20 L460,20 L460,150 L540,150 L540,95 L600,95 L600,150 L680,150 L680,70 L700,70 L700,55 L720,55 L720,150 L800,150 L800,130 L860,130 L860,150 L940,150 L940,30 L960,30 L960,10 L980,10 L980,150 L1060,150 L1060,100 L1120,100 L1120,150 L1180,150 L1180,60 L1200,60 L1200,45 L1220,45 L1220,150 L1300,150 L1300,120 L1360,120 L1360,150 L1440,150 L1440,90 L1500,90 L1500,150 L1600,150 L1600,220 Z"
+      fill="none" stroke="#c8a15f" stroke-width="1.5" opacity="0.85"/>
+  </svg>
+  <div class="hero-content">
+    <div class="eyebrow">Premium Residences &amp; Commercial Spaces — Nashik</div>
+    <h1 class="hero-title">Every landmark<br>begins with <em>a resolve.</em></h1>
+    <p class="hero-sub">Sankalp Landmark designs homes and business addresses that outlast trends — built on solid ground, in the neighbourhoods Nashik is growing into.</p>
+    <div class="hero-actions">
+      <a href="#properties" class="btn btn-primary">View Live Projects <span class="arrow">→</span></a>
+      <a href="#contact" class="btn btn-ghost">Book a Site Visit</a>
+    </div>
+  </div>
+  <div class="scroll-cue"><span class="mono" style="font-size:10px;">SCROLL</span><span class="line"></span></div>
+</header>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker">
+    <span><b>14</b> Years of Building Trust</span>
+    <span><b>27</b> Landmarks Delivered</span>
+    <span><b>2,400+</b> Families Homed</span>
+    <span><b>RERA</b> Registered Projects</span>
+    <span><b>06</b> Prime Nashik Locations</span>
+    <span><b>14</b> Years of Building Trust</span>
+    <span><b>27</b> Landmarks Delivered</span>
+    <span><b>2,400+</b> Families Homed</span>
+    <span><b>RERA</b> Registered Projects</span>
+    <span><b>06</b> Prime Nashik Locations</span>
+  </div>
+</div>
+
+<!-- BANNER -->
+<div class="banner">
+  <img id="bannerImg" src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1800&q=80" alt="Sankalp Landmark building at golden hour" data-parallax="0.25">
+  <div class="banner-text reveal">
+    <div class="eyebrow">Under Construction, Live Now</div>
+    <h2>Six sites across Nashik, rising on schedule.</h2>
+  </div>
+</div>
+
+<!-- PROPERTIES -->
+<section id="properties">
+  <div class="section-head reveal">
+    <div>
+      <div class="eyebrow">Featured Addresses</div>
+      <h2 class="section-title">Live projects, open for site visits this month.</h2>
+    </div>
+    <p class="section-desc">From skyline apartments to garden villas — each Sankalp address is chosen for what surrounds it, not just what's built on it.</p>
+  </div>
+  <div class="property-grid">
+
+    <div class="property-card reveal">
+      <div class="property-img">
+        <span class="property-tag">Ready to Move</span>
+        <img src="https://images.unsplash.com/photo-1613977257363-707ba9348227?auto=format&fit=crop&w=900&q=80" alt="Sankalp Horizon apartment tower exterior">
+      </div>
+      <div class="property-body">
+        <div class="property-loc">Gangapur Road, Nashik</div>
+        <h3 class="property-name">Sankalp Horizon</h3>
+        <div class="property-specs"><span><b>3</b> BHK</span><span><b>1,650</b> sqft</span><span><b>12</b> Floors</span></div>
+        <div class="property-price"><span class="price">₹1.42 Cr onwards</span><a href="#contact">→</a></div>
+      </div>
+    </div>
+
+    <div class="property-card reveal">
+      <div class="property-img">
+        <span class="property-tag">Under Construction</span>
+        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80" alt="Sankalp Meridian villa exterior">
+      </div>
+      <div class="property-body">
+        <div class="property-loc">Trimbak Road, Nashik</div>
+        <h3 class="property-name">Sankalp Meridian</h3>
+        <div class="property-specs"><span><b>4</b> BHK</span><span><b>2,800</b> sqft</span><span>Villa</span></div>
+        <div class="property-price"><span class="price">₹2.65 Cr onwards</span><a href="#contact">→</a></div>
+      </div>
+    </div>
+
+    <div class="property-card reveal">
+      <div class="property-img">
+        <span class="property-tag">New Launch</span>
+        <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=900&q=80" alt="Sankalp Atrium commercial building">
+      </div>
+      <div class="property-body">
+        <div class="property-loc">College Road, Nashik</div>
+        <h3 class="property-name">Sankalp Atrium</h3>
+        <div class="property-specs"><span>Commercial</span><span><b>400–4,000</b> sqft</span><span><b>8</b> Floors</span></div>
+        <div class="property-price"><span class="price">₹68 L onwards</span><a href="#contact">→</a></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ABOUT / SIGNATURE -->
+<section class="about" id="about" style="padding:0;">
+  <div class="about-media">
+    <img id="aboutImg" src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80" alt="Sankalp Landmark interior living space">
+  </div>
+  <div class="about-text">
+    <div class="eyebrow">Our Philosophy</div>
+    <h2>We don't build fast.<br>We build what <em>stays.</em></h2>
+    <p>"Sankalp" means resolve — and it shapes how we work. Every plot is walked before it's bought, every layout is lived-in before it's finalised, and every material is chosen to age well, not just photograph well.</p>
+    <p style="margin-top:16px;">Fourteen years in Nashik have taught us that a landmark isn't the tallest building on the road — it's the one people give directions by.</p>
+    <div class="about-figures">
+      <div class="figure"><b data-count="27" data-suffix="">0</b><span>Projects Delivered</span></div>
+      <div class="figure"><b data-count="14" data-suffix=" Yrs">0</b><span>In Nashik</span></div>
+      <div class="figure"><b data-count="0" data-suffix="">0</b><span>Delayed Handovers</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section class="why" id="why">
+  <div class="why-watermark" id="whyWatermark">LANDMARK</div>
+  <div class="section-head reveal">
+    <div>
+      <div class="eyebrow">Why Sankalp</div>
+      <h2 class="section-title">Four commitments we don't compromise on.</h2>
+    </div>
+  </div>
+  <div class="why-grid reveal">
+    <div class="why-item">
+      <div class="why-num">01</div>
+      <h3>RERA Registered</h3>
+      <p>Every project is registered and legally documented before a single flat is sold.</p>
+    </div>
+    <div class="why-item">
+      <div class="why-num">02</div>
+      <h3>Structural Warranty</h3>
+      <p>10-year structural warranty on every residential and commercial development.</p>
+    </div>
+    <div class="why-item">
+      <div class="why-num">03</div>
+      <h3>On-Time Handover</h3>
+      <p>A zero-delay track record across all 27 completed landmarks since 2011.</p>
+    </div>
+    <div class="why-item">
+      <div class="why-num">04</div>
+      <h3>In-House Design</h3>
+      <p>Architecture, interiors and landscaping planned under one roof, one vision.</p>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery" id="gallery">
+  <div class="section-head reveal">
+    <div>
+      <div class="eyebrow">Inside a Sankalp Home</div>
+      <h2 class="section-title">Spaces designed for how Nashik actually lives.</h2>
+    </div>
+  </div>
+  <div class="gallery-grid reveal">
+    <figure class="g1"><img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1000&q=80" alt="Living room interior"><figcaption>Living Room, Sankalp Horizon</figcaption></figure>
+    <figure><img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=700&q=80" alt="Modular kitchen"><figcaption>Modular Kitchen</figcaption></figure>
+    <figure><img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=700&q=80" alt="Bathroom fittings"><figcaption>Master Bath</figcaption></figure>
+    <figure class="g4"><img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1000&q=80" alt="Villa exterior with garden"><figcaption>Sankalp Meridian, Villa</figcaption></figure>
+    <figure><img src="https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&w=700&q=80" alt="Balcony seating area"><figcaption>Balcony Deck</figcaption></figure>
+    <figure><img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=700&q=80" alt="Dining and lounge area"><figcaption>Dining Lounge</figcaption></figure>
+  </div>
+</section>
+
+<!-- TESTIMONIAL -->
+<section class="testimonial">
+  <div class="testimonial-bg" id="testimonialBg"></div>
+  <img class="testimonial-avatar reveal" src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=200&q=80" alt="Rohit and Aditi Deshmukh">
+  <div class="quote-mark reveal">"</div>
+  <blockquote class="reveal">We visited nine builders across Nashik before choosing Sankalp. They were the only ones who showed us the site before the brochure.</blockquote>
+  <cite class="reveal">— Rohit &amp; Aditi Deshmukh, Owners, Sankalp Horizon</cite>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-left reveal">
+    <div class="eyebrow">Get in Touch</div>
+    <h2>Book a site visit<br>this weekend.</h2>
+    <p>Walk the actual plot, meet the design team, and see sample flats furnished exactly as they'll be handed over.</p>
+    <div class="contact-info">
+      <div><b>Office</b> Sankalp House, Gangapur Road, Nashik – 422013</div>
+      <div><b>Phone</b> +91 98230 00000</div>
+      <div><b>Email</b> hello@sankalplandmark.in</div>
+      <div><b>Hours</b> Mon – Sat, 10:00 AM – 7:00 PM</div>
+    </div>
+  </div>
+  <div class="reveal">
+    <form onsubmit="event.preventDefault(); this.querySelector('.btn-primary').textContent='Request Sent ✓';">
+      <div class="form-row">
+        <input type="text" placeholder="Full Name" required>
+        <input type="tel" placeholder="Phone Number" required>
+      </div>
+      <input type="email" placeholder="Email Address">
+      <select required>
+        <option value="" disabled selected>Interested Project</option>
+        <option>Sankalp Horizon — Gangapur Road</option>
+        <option>Sankalp Meridian — Trimbak Road</option>
+        <option>Sankalp Atrium — College Road</option>
+        <option>Not sure yet</option>
+      </select>
+      <textarea placeholder="Tell us what you're looking for (optional)"></textarea>
+      <button type="submit" class="btn btn-primary">Request Site Visit <span class="arrow">→</span></button>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <a href="#top" class="logo"><span class="mark">SL</span>Sankalp Landmark</a>
+  <div class="footer-links">
+    <a href="#properties">Properties</a>
+    <a href="#about">Philosophy</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <div class="footer-copy">© 2026 SANKALP LANDMARK · NASHIK, MH</div>
+</footer>
+
+<script>
+  // Nav scroll state
+  const nav = document.getElementById('nav');
+  const progressBar = document.getElementById('progressBar');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
+    progressBar.style.width = pct + '%';
+  });
+
+  // Mobile menu
+  const burger = document.getElementById('burger');
+  const navLinks = document.getElementById('navLinks');
+  burger.addEventListener('click', () => navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+  // Parallax: hero image, skyline, about image
+  const heroImg = document.getElementById('heroImg');
+  const skyline = document.getElementById('skyline');
+  const aboutImg = document.getElementById('aboutImg');
+  const aboutSection = document.querySelector('.about');
+  const bannerImg = document.getElementById('bannerImg');
+  const bannerSection = document.querySelector('.banner');
+  const whyWatermark = document.getElementById('whyWatermark');
+  const whySection = document.querySelector('.why');
+
+  let ticking = false;
+  function onScroll(){
+    const y = window.scrollY;
+    heroImg.style.transform = `translateY(${y * 0.32}px) scale(1.05)`;
+    skyline.style.transform = `translateY(${y * 0.14}px)`;
+
+    const rect = aboutSection.getBoundingClientRect();
+    if(rect.top < window.innerHeight && rect.bottom > 0){
+      const offset = (window.innerHeight - rect.top) * 0.08;
+      aboutImg.style.transform = `translateY(${Math.min(offset, 90)}px) scale(1.12)`;
+    }
+
+    // Banner image parallax
+    const bRect = bannerSection.getBoundingClientRect();
+    if(bRect.top < window.innerHeight && bRect.bottom > 0){
+      const bOffset = (bRect.top - window.innerHeight / 2) * 0.15;
+      bannerImg.style.transform = `translateY(${bOffset}px)`;
+    }
+
+    // Why-section watermark parallax (moves opposite / slower for depth)
+    const wRect = whySection.getBoundingClientRect();
+    if(wRect.top < window.innerHeight && wRect.bottom > 0){
+      const wOffset = (wRect.top - window.innerHeight / 2) * -0.08;
+      whyWatermark.style.transform = `translate(-50%, calc(-50% + ${wOffset}px))`;
+    }
+
+    ticking = false;
+  }
+  window.addEventListener('scroll', () => {
+    if(!ticking){ requestAnimationFrame(onScroll); ticking = true; }
+  });
+  onScroll();
+
+  // Property card mouse-tilt parallax
+  document.querySelectorAll('.property-card').forEach(card => {
+    card.addEventListener('mousemove', (e) => {
+      const rect = card.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width - 0.5;
+      const y = (e.clientY - rect.top) / rect.height - 0.5;
+      card.style.transform = `translateY(-8px) rotateX(${y * -6}deg) rotateY(${x * 6}deg)`;
+    });
+    card.addEventListener('mouseleave', () => {
+      card.style.transform = 'translateY(0) rotateX(0) rotateY(0)';
+    });
+  });
+
+
+  // Scroll reveal
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // Animated stat counters
+  const counters = document.querySelectorAll('[data-count]');
+  const counterIO = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(!entry.isIntersecting) return;
+      const el = entry.target;
+      const target = parseInt(el.dataset.count, 10);
+      const suffix = el.dataset.suffix || '';
+      const duration = 1400;
+      const start = performance.now();
+      function tick(now){
+        const progress = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        el.textContent = Math.round(eased * target) + suffix;
+        if(progress < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+      counterIO.unobserve(el);
+    });
+  }, { threshold: 0.5 });
+  counters.forEach(el => counterIO.observe(el));
+
+</script>
+</body>
+</html>
